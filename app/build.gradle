@@ -83,25 +83,6 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
-    signingConfigs {
-        release {
-            Properties props = new Properties()
-            props.load(new FileInputStream(file("../local.properties")))
-            storeFile file(props['KEY_STORE_FILE'])
-            storePassword props['KEY_STORE_PASS']
-            keyAlias props['KEY_ALIAS']
-            keyPassword props['KEY_ALIAS_PASS']
-        }
-    }
-
-    buildTypes {
-        release {
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
-        }
-    }
-
 }
 
 jacoco {
